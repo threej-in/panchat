@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panchat</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">PC</div>
+          <div>
+            <h1>Panchat</h1>
+            <p>Encrypted relay node</p>
+          </div>
+        </div>
+
+        <form id="joinForm" class="panel join-panel">
+          <label>
+            Display name
+            <input id="nameInput" autocomplete="nickname" maxlength="40" placeholder="Jai">
+          </label>
+          <label>
+            Room
+            <input id="roomInput" maxlength="64" value="lobby">
+          </label>
+          <button type="submit">Join room</button>
+        </form>
+
+        <section class="panel node-panel">
+          <div>
+            <span class="label">Node</span>
+            <strong id="nodeId">connecting</strong>
+          </div>
+          <div>
+            <span class="label">Wallet</span>
+            <strong id="wallet">unknown</strong>
+          </div>
+          <div class="stats">
+            <div>
+              <span id="impressions">0</span>
+              <small>impressions</small>
+            </div>
+            <div>
+              <span id="earnings">0.000000</span>
+              <small>earned</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel peers-panel">
+          <div class="section-title">
+            <h2>Peers</h2>
+            <span id="peerCount">0</span>
+          </div>
+          <ul id="peers"></ul>
+        </section>
+      </aside>
+
+      <section class="chat">
+        <header class="chat-header">
+          <div>
+            <span class="label">Room</span>
+            <h2 id="roomTitle">Not joined</h2>
+          </div>
+          <div id="status" class="status">Connecting</div>
+        </header>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="messageForm" class="composer">
+          <input id="messageInput" autocomplete="off" placeholder="Write an encrypted message" disabled>
+          <button type="submit" disabled id="sendButton">Send</button>
+        </form>
+      </section>
+
+      <aside class="ad-rail">
+        <section class="ad-card">
+          <span class="label">Sponsored by this node</span>
+          <h2 id="adTitle">Loading ad</h2>
+          <p id="adBody"></p>
+          <a id="adLink" href="#" target="_blank" rel="noreferrer">Open</a>
+        </section>
+        <section class="privacy-note">
+          <h2>Privacy boundary</h2>
+          <p>The node relays ciphertext and public keys. Message text is encrypted in the browser before it leaves this device.</p>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
